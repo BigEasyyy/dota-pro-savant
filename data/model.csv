@@ -1,6 +1,6 @@
 pos,feature,label,group,weight
-1,e_gold,Gold lead at 10:00,10-minute,0.67
-1,e_xp,XP lead at 10:00,10-minute,0.05
+1,e_gold,Gold lead at 10:00,10-minute,0.68
+1,e_xp,XP lead at 10:00,10-minute,0.04
 1,e_lh,Last-hit lead at 10:00,10-minute,0.0
 1,e_dn,Denies at 10:00,10-minute,0.07
 1,s_gold,Share of team gold,Whole game,0.0

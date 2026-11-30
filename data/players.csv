@@ -55,7 +55,7 @@ id,name,team,country
 93817671,Maladych,Team Yandex,
 94054712,Topson,Tundra Esports,FI
 94155156,Fly,Virtus.pro,US
-94296097,xNova,RISE,SV
+94296097,xNova,RISE,IS
 94364925,big boss,The Bug,PE
 94439767,BliNcc,stream,RO
 95145869,Jenkins,Fart Studios,CA
@@ -307,7 +307,7 @@ id,name,team,country
 185908355,Lou,Yakutou Brothers,
 186837494,Wu,Pibbles Corp.,PE
 187123736,Norma,Inner Circle x Insanity,AX
-188037232,Zed,5 silly mice,AU
+188037232,Zed,5 silly mice,CN
 188351504,Aidar,Team Spirit Academy,
 188953151,Ice Coke.,Cloud Rising,CN
 189977584,Fool,Tt Game,AX
@@ -342,7 +342,7 @@ id,name,team,country
 203351055,Malik,Pipsqueak + 4,KZ
 203596299,7,Sad BoyS,CL
 204724326,Son1c,Astrid,AF
-206097366,queezy,HULIGANI,AF
+206097366,queezy,HULIGANI,QA
 206266593,GG BOND,ggboom,
 206379758,CDR,Neon Esports,MY
 206642367,Ghost,RISE,MY
@@ -439,7 +439,7 @@ id,name,team,country
 303150756,carrot,TEAM YAOBIE,AU
 303615577,Jy,cincai team,MY
 303879204,stat3r,Aurum,RU
-307291170,Q7,Cloud Rising,
+307291170,Q7,Cloud Rising,AF
 308163407,ILICH-,BOOM Esports,
 309345956,Volshebnik,HYDRA,UA
 312436974,CHIRA_JUNIOR,Team Yandex,
@@ -596,9 +596,9 @@ id,name,team,country
 879017980,"Darklord,,`",Rune Eaters,UA
 879245444,WinterG,KINGS,
 880397480,A9,,
-881155636,Franz,Winter Squadron,PH
+881155636,Franz,Team Nemesis Academy,PH
 888579513,sushitrash,stable mental state,VA
-891154650,PERDAN4IK,Shizageddon,AX
+891154650,PERDAN4IK,Shizageddon,
 892486081,kae,Team Spirit Academy,RU
 898455820,Malr1ne,Team Liquid,AF
 898754153,Ame,Xtreme Gaming,
@@ -627,7 +627,7 @@ id,name,team,country
 1020803176,GRUER,ites,RU
 1026694469,TaiLung,LGD Gaming,PE
 1027553502,Eones,Last Echo,US
-1028012361,H2Owned,Siege Creep,
+1028012361,H2Owned,Siege Creep,AX
 1031547092,Elmisho,PlayTime,
 1039806830,yltra,DF JUNIOR,UA
 1040698036,wae,KINGS,
