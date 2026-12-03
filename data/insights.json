@@ -1,0 +1,432 @@
+{
+"rows": [
+{
+"id": "leads",
+"kicker": "Leads",
+"title": "A lead is only safe once it becomes a building",
+"lede": "Teams 2,000–5,000 net worth ahead, and how often they won, by what happened in the next five minutes.",
+"groups": [
+{
+"label": "15:00",
+"bars": [
+{
+"label": "Took a tower in the next 5 min",
+"v": 76.2,
+"n": 831,
+"hi": true
+},
+{
+"label": "Took none and lost one",
+"v": 61.0,
+"n": 310,
+"hi": false
+}
+]
+},
+{
+"label": "20:00",
+"bars": [
+{
+"label": "Took a tower in the next 5 min",
+"v": 79.3,
+"n": 644,
+"hi": true
+},
+{
+"label": "Took none and lost one",
+"v": 55.4,
+"n": 267,
+"hi": false
+}
+]
+},
+{
+"label": "25:00",
+"bars": [
+{
+"label": "Took a tower in the next 5 min",
+"v": 76.3,
+"n": 430,
+"hi": true
+},
+{
+"label": "Took none and lost one",
+"v": 45.6,
+"n": 114,
+"hi": false
+}
+]
+},
+{
+"label": "30:00",
+"bars": [
+{
+"label": "Took a tower in the next 5 min",
+"v": 76.6,
+"n": 274,
+"hi": true
+},
+{
+"label": "Took none and lost one",
+"v": 27.0,
+"n": 111,
+"hi": false
+}
+]
+},
+{
+"label": "35:00",
+"bars": [
+{
+"label": "Took a tower in the next 5 min",
+"v": 73.2,
+"n": 190,
+"hi": true
+},
+{
+"label": "Took none and lost one",
+"v": 40.6,
+"n": 64,
+"hi": false
+}
+]
+},
+{
+"label": "40:00",
+"bars": [
+{
+"label": "Took a tower in the next 5 min",
+"v": 74.6,
+"n": 114,
+"hi": true
+},
+{
+"label": "Took none and lost one",
+"v": 26.9,
+"n": 52,
+"hi": false
+}
+]
+}
+],
+"base": null,
+"note": "The gap holds at every minute. Part of it is that teams able to take towers are often the stronger side, but the lead alone is not enough: teams that sat on it and lost a tower instead won far less.",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+},
+{
+"id": "firsts",
+"kicker": "Objectives",
+"title": "Firsts that matter, and one that barely does",
+"lede": "How often the team that got there first won the game.",
+"groups": [
+{
+"label": "",
+"bars": [
+{
+"label": "First Roshan",
+"v": 74.5,
+"n": 3343,
+"hi": true
+},
+{
+"label": "First tower",
+"v": 61.1,
+"n": 3413,
+"hi": true
+},
+{
+"label": "First blood",
+"v": 55.2,
+"n": 3351,
+"hi": false
+}
+]
+}
+],
+"base": {
+"label": "A coin flip",
+"v": 50.0
+},
+"note": "First Roshan falls at a median 22 minutes.",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+},
+{
+"id": "smokesize",
+"kicker": "Smokes",
+"title": "Bigger smokes aren’t better smokes",
+"lede": "Share of smokes that came out ahead (more kills than deaths in the next 90 seconds), by how many heroes were in it, with the minute and gold lead held equal.",
+"groups": [
+{
+"label": "",
+"bars": [
+{
+"label": "1–2 heroes",
+"v": 40.1,
+"n": 10248,
+"hi": false
+},
+{
+"label": "3 heroes",
+"v": 44.8,
+"n": 10673,
+"hi": false
+},
+{
+"label": "4–5 heroes",
+"v": 43.2,
+"n": 19341,
+"hi": true
+}
+]
+}
+],
+"base": null,
+"note": "Without the adjustment: 44%, 47% and 43%. Smokes of three do best; four or five find more fights but lose more heroes in them.",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+},
+{
+"id": "smokelead",
+"kicker": "Smokes",
+"title": "What decides a smoke is the gold, not the size",
+"lede": "Share of smokes that came out ahead, by the smoking team’s net-worth lead when it smoked.",
+"groups": [
+{
+"label": "",
+"bars": [
+{
+"label": "10k+ behind",
+"v": 15.7,
+"n": 6379,
+"hi": true
+},
+{
+"label": "5–10k behind",
+"v": 28.2,
+"n": 4293,
+"hi": false
+},
+{
+"label": "2–5k behind",
+"v": 35.9,
+"n": 4599,
+"hi": false
+},
+{
+"label": "Within 2k",
+"v": 46.3,
+"n": 8961,
+"hi": false
+},
+{
+"label": "2–5k ahead",
+"v": 55.6,
+"n": 4905,
+"hi": false
+},
+{
+"label": "5k+ ahead",
+"v": 64.7,
+"n": 11125,
+"hi": false
+}
+]
+}
+],
+"base": {
+"label": "All smokes",
+"v": 44.6
+},
+"note": "A smoke from far behind is usually a team that has run out of safe options, and it rarely pays off.",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+},
+{
+"id": "vision",
+"kicker": "Vision",
+"title": "Each observer up shaves a little off enemy smokes",
+"lede": "Enemy smokes from 10 to 30 minutes that came out ahead, by how many of the defending team’s observers were alive at that moment.",
+"groups": [
+{
+"label": "",
+"bars": [
+{
+"label": "0 observers",
+"v": 52.9,
+"n": 873,
+"hi": false
+},
+{
+"label": "1 observer",
+"v": 48.8,
+"n": 4917,
+"hi": false
+},
+{
+"label": "2 observers",
+"v": 47.6,
+"n": 9390,
+"hi": false
+},
+{
+"label": "3 observers",
+"v": 45.8,
+"n": 6563,
+"hi": false
+},
+{
+"label": "4+ observers",
+"v": 43.4,
+"n": 1830,
+"hi": true
+}
+]
+}
+],
+"base": null,
+"note": "A small but steady edge: it holds whether the smoking team is ahead, even or behind.",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+},
+{
+"id": "supports",
+"kicker": "Supports",
+"title": "Early support deaths add up fast",
+"lede": "How often a team won, by how many times its Pos 4 and Pos 5 died before 15:00.",
+"groups": [
+{
+"label": "",
+"bars": [
+{
+"label": "0–1 deaths",
+"v": 64.3,
+"n": 762,
+"hi": true
+},
+{
+"label": "2–3 deaths",
+"v": 58.1,
+"n": 2248,
+"hi": false
+},
+{
+"label": "4–5 deaths",
+"v": 47.3,
+"n": 2153,
+"hi": false
+},
+{
+"label": "6–7 deaths",
+"v": 39.3,
+"n": 1144,
+"hi": false
+},
+{
+"label": "8+ deaths",
+"v": 28.7,
+"n": 519,
+"hi": false
+}
+]
+}
+],
+"base": null,
+"note": "The median team has 4. Support deaths with a teammate nearby were traded back 31% of the time; alone, 11% (27,820 deaths).",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+},
+{
+"id": "lanes",
+"kicker": "Lanes",
+"title": "The safelane is the lane that decides games",
+"lede": "Win rate by how a team’s lane went at 10:00 (net worth against the lane opponent).",
+"groups": [
+{
+"label": "Safelane carry",
+"bars": [
+{
+"label": "300+ ahead",
+"v": 59.6,
+"n": 3923,
+"hi": true
+},
+{
+"label": "Not 300+ ahead",
+"v": 36.6,
+"n": 2800,
+"hi": false
+}
+]
+},
+{
+"label": "Mid",
+"bars": [
+{
+"label": "300+ ahead",
+"v": 61.3,
+"n": 2378,
+"hi": true
+},
+{
+"label": "300+ behind",
+"v": 38.7,
+"n": 2378,
+"hi": false
+}
+]
+}
+],
+"base": null,
+"note": "Carries win their lane in 70% of games, so an offlaner who loses lane is the normal case, not a disaster.",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+},
+{
+"id": "repicks",
+"kicker": "Drafts",
+"title": "Re-pick the hero that won, not the one that lost",
+"lede": "Heroes a team re-picked later in the same series, by how that hero’s earlier game went.",
+"groups": [
+{
+"label": "",
+"bars": [
+{
+"label": "Won its earlier game",
+"v": 54.7,
+"n": 2143,
+"hi": true
+},
+{
+"label": "Lost its earlier game",
+"v": 43.8,
+"n": 1474,
+"hi": false
+}
+]
+}
+],
+"base": {
+"label": "A coin flip",
+"v": 50.0
+},
+"note": "Across 1,279 series. When a hero from an earlier game was left open, its team picked it again 25% of the time.",
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+}
+],
+"meta": {
+"games": 3413,
+"first": "2025-09-04",
+"last": "2026-11-29"
+}
+}
