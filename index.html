@@ -112,7 +112,7 @@ img { max-width: 100%; }
   const SIZES = {"pm-recent.csv": 3811306, "pm-older.csv": 14444049};
   // Fetch a text file, reporting progress (0-1) against its known size.
   const getText = async (f, onProgress) => {
-    const r = await fetch('data/' + f + '?v=202612081816');
+    const r = await fetch('data/' + f + '?v=202612081820');
     if (!r.ok) throw new Error(f + ' ' + r.status);
     if (!r.body || !onProgress) return r.text();
     const reader = r.body.getReader(), parts = [];
@@ -366,6 +366,13 @@ img { max-width: 100%; }
 .dps-t5list li:first-child .dps-t5val { color: var(--dps-red); font-weight: 600; font-size: 14px; }
 .dps-t5list li + li .dps-t5row { border-top: 1px dashed color-mix(in srgb, var(--color-fg) 12%, transparent); border-radius: 0; }
 .dps-t5row:hover, .dps-t5row:focus-visible { box-shadow: inset 3px 0 0 var(--dps-blue); }
+/* Below the game minimum: hatched number, muted row */
+.dps-t5val.low { padding: 1px 5px; border-radius: 2px; color: var(--color-fg-muted);
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-warn) 30%, transparent) 0 2px, transparent 2px 5px);
+  outline: 1px dashed color-mix(in srgb, var(--color-warn) 55%, transparent); }
+.dps-t5list li.low .dps-t5name { opacity: .8; }
+.dps-t5list li.low:first-child .dps-t5row { background: none; }
+.dps-t5list li.low:first-child .dps-t5val { color: var(--color-fg-muted); font-size: inherit; }
 
 /* ---- Player card: faded portrait of their most-played hero ---- */
 .dps-biowrap { position: relative; isolation: isolate; overflow: hidden; background: var(--color-panel); background-image: var(--dps-grain);
@@ -836,7 +843,7 @@ td.dps-testcell { color: var(--color-fg-muted); }
 
   <div class="dps-view" id="home">
   <section class="dps-card" id="top-xwin">
-    <h2 class="dps-h2">Top 5 xWin % by position<small>Established players only: it must be their main position, with 30+ games there in the selected dates and opponents. Click a player to open their page.</small></h2>
+    <h2 class="dps-h2">Top 5 xWin % by position<small>Their main position, with 30+ games there in the selected dates and opponents. When fewer than five players qualify, the best players under 30 games fill the list with hatched numbers (small sample). Click a player to open their page.</small></h2>
     <div class="dps-top5">
       <div class="dps-t5col"><div class="dps-t5head"><b>1</b><span>Carry</span></div><ol class="dps-t5list" data-draw="top5" data-pos="1" data-source="stats"></ol></div>
       <div class="dps-t5col"><div class="dps-t5head"><b>2</b><span>Mid</span></div><ol class="dps-t5list" data-draw="top5" data-pos="2" data-source="stats"></ol></div>
@@ -2661,20 +2668,26 @@ dash.calc('teamagg', {
     const cur = D.shown();
     // Established players only: this is their main position and they have a full sample there.
     // Established players only, except in a thin selection, where the best main-position players show as small samples.
-    const rows = S.data.filter((p) => p.pos === pos && p.main && (p.games >= D.SMALL || p.relaxed)).sort((a, b) => b.xwin - a.xwin || b.games - a.games).slice(0, 5);
-    if (!rows.length) { el.replaceChildren(mk('li', 'dps-t5rank', 'No main-position player has ' + D.SMALL + '+ games here. Widen the dates or include more opponents.')); return; }
+    // Qualified players first; when fewer than five qualify, fill with the best main-position players below the
+    // game minimum, shown with hatched numbers so they read as a small sample.
+    const byX = (a, b) => b.xwin - a.xwin || b.games - a.games;
+    const mine = S.data.filter((p) => p.pos === pos && p.main);
+    const qual = mine.filter((p) => p.games >= D.SMALL).sort(byX).slice(0, 5);
+    const rows = qual.concat(mine.filter((p) => p.games < D.SMALL).sort(byX).slice(0, 5 - qual.length));
+    if (!rows.length) { el.replaceChildren(mk('li', 'dps-t5rank', 'No main-position player has games here. Widen the dates or include more opponents.')); return; }
     el.replaceChildren(...rows.map((p, i) => {
-      const li = mk('li');
+      const low = p.games < D.SMALL;
+      const li = mk('li', low ? 'low' : null);
       const btn = mk('button', 'dps-t5row' + (cur && cur.key === p.key ? ' on' : ''));
       btn.type = 'button';
       btn.setAttribute('aria-label', 'Open ' + p.name + ', xWin ' + p.xwin + '%');
       const nm = mk('span', 'dps-t5name', p.name);
       const sub = mk('small', null, (p.team || 'No team') + ' · ' + p.games + ' g');
-      if (p.relaxed) sub.append(mk('span', 'dps-ss', ' · small sample'));
+      if (low) sub.append(mk('span', 'dps-ss', ' · under ' + D.SMALL + ' g'));
       nm.appendChild(sub);
       const ic = pix(p.top_hero);
       if (!ic.classList.contains('none')) ic.title = 'Most played: ' + D.heroName(p.top_hero) + ' (' + p.top_hero_games + ' games)';
-      btn.append(mk('span', 'dps-t5rank', String(i + 1)), ic, nm, mark(mk('span', 'dps-t5val', d3.format('.1f')(p.xwin)), 'stats', 'xwin', p.key));
+      btn.append(mk('span', 'dps-t5rank', String(i + 1)), ic, nm, mark((() => { const v = mk('span', 'dps-t5val' + (low ? ' low' : ''), d3.format('.1f')(p.xwin)); if (low) v.title = 'Below the ' + D.SMALL + '-game minimum: small sample, treat with caution'; return v; })(), 'stats', 'xwin', p.key));
       btn.addEventListener('click', () => D.select(p.id, p.main ? null : p.pos));
       li.appendChild(btn);
       return li;
