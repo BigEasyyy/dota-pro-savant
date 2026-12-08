@@ -109,10 +109,10 @@ img { max-width: 100%; }
       });
     }
   };
-  const SIZES = {"pm-recent.csv": 3811306, "pm-older.csv": 14444049};
+  const SIZES = {"pm-recent.csv": 3811336, "pm-older.csv": 14443940};
   // Fetch a text file, reporting progress (0-1) against its known size.
   const getText = async (f, onProgress) => {
-    const r = await fetch('data/' + f + '?v=202612081820');
+    const r = await fetch('data/' + f + '?v=202612081900');
     if (!r.ok) throw new Error(f + ' ' + r.status);
     if (!r.body || !onProgress) return r.text();
     const reader = r.body.getReader(), parts = [];
