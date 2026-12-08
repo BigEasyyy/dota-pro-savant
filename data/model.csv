@@ -7,10 +7,10 @@ pos,feature,label,group,weight
 1,s_dmg,Share of team hero damage,Whole game,0.02
 1,s_tower,Share of team tower damage,Whole game,0.66
 1,s_heal,Share of team healing,Whole game,0.0
-1,kp,Kill participation,Whole game,0.16
+1,kp,Kill participation,Whole game,0.15
 1,s_death,Share of team deaths,Whole game,-0.0
 1,stun_m,Stuns per minute,Whole game,0.2
-1,ward_m,Wards per 10 min,Whole game,0.06
+1,ward_m,Wards per 10 min,Whole game,0.07
 1,stack_m,Stacks per 10 min,Whole game,0.11
 1,s_dew,Share of team's enemy wards killed,Whole game,0.0
 1,ward_surv,Observer ward survival,Whole game,0.01
@@ -34,7 +34,7 @@ pos,feature,label,group,weight
 2,r_item,"Item timing vs hero, beyond teammates",Whole game,0.0
 2,s_dead,Share of team's time dead,Whole game,-0.0
 3,e_gold,Gold lead at 10:00,10-minute,0.68
-3,e_xp,XP lead at 10:00,10-minute,0.06
+3,e_xp,XP lead at 10:00,10-minute,0.05
 3,e_lh,Last-hit lead at 10:00,10-minute,0.0
 3,e_dn,Denies at 10:00,10-minute,0.11
 3,s_gold,Share of team gold,Whole game,0.0
@@ -45,13 +45,13 @@ pos,feature,label,group,weight
 3,s_death,Share of team deaths,Whole game,-0.0
 3,stun_m,Stuns per minute,Whole game,0.16
 3,ward_m,Wards per 10 min,Whole game,0.0
-3,stack_m,Stacks per 10 min,Whole game,0.14
+3,stack_m,Stacks per 10 min,Whole game,0.15
 3,s_dew,Share of team's enemy wards killed,Whole game,0.09
 3,ward_surv,Observer ward survival,Whole game,0.05
 3,r_item,"Item timing vs hero, beyond teammates",Whole game,0.0
 3,s_dead,Share of team's time dead,Whole game,-0.05
 4,e_gold,Gold lead at 10:00,10-minute,0.24
-4,e_xp,XP lead at 10:00,10-minute,0.36
+4,e_xp,XP lead at 10:00,10-minute,0.35
 4,e_lh,Last-hit lead at 10:00,10-minute,0.0
 4,e_dn,Denies at 10:00,10-minute,0.05
 4,s_gold,Share of team gold,Whole game,0.0
@@ -77,7 +77,7 @@ pos,feature,label,group,weight
 5,s_heal,Share of team healing,Whole game,0.07
 5,kp,Kill participation,Whole game,0.0
 5,s_death,Share of team deaths,Whole game,-0.0
-5,stun_m,Stuns per minute,Whole game,0.07
+5,stun_m,Stuns per minute,Whole game,0.06
 5,ward_m,Wards per 10 min,Whole game,0.1
 5,stack_m,Stacks per 10 min,Whole game,0.11
 5,s_dew,Share of team's enemy wards killed,Whole game,0.0
