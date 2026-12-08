@@ -112,7 +112,7 @@ img { max-width: 100%; }
   const SIZES = {"pm-recent.csv": 3811306, "pm-older.csv": 14444049};
   // Fetch a text file, reporting progress (0-1) against its known size.
   const getText = async (f, onProgress) => {
-    const r = await fetch('data/' + f + '?v=202612081811');
+    const r = await fetch('data/' + f + '?v=202612081816');
     if (!r.ok) throw new Error(f + ' ' + r.status);
     if (!r.body || !onProgress) return r.text();
     const reader = r.body.getReader(), parts = [];
@@ -181,6 +181,8 @@ img { max-width: 100%; }
 .dps-chip:hover { border-color: var(--dps-blue); }
 .dps-chip:focus-visible { outline: 2px solid var(--dps-blue); outline-offset: 1px; }
 .dps-chip.on { background: var(--dps-red); border-color: var(--dps-red); color: #fff; }
+.dps-tourpick { align-items: center; }
+.dps-tourpick select.dps-in { width: auto; max-width: 100%; min-width: 0; padding: 6px 10px; font-size: var(--cds-font-size-caption); }
 .dps-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
 .dps-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--cds-gap-lg); align-items: start; }
 @media (max-width: 860px) { .dps-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -809,6 +811,7 @@ td.dps-testcell { color: var(--color-fg-muted); }
     <div class="dps-filterline"><span class="dps-lab">Opponents</span><div class="dps-presets" data-draw="opp-chips" data-source="window" aria-label="Opponent strength"></div></div>
     <div class="dps-filterline"><span class="dps-lab">Dates</span><div class="dps-presets" data-draw="presets" data-source="events" aria-label="Date presets"></div></div>
     <div class="dps-filterline"><span class="dps-lab">Patch</span><div class="dps-presets" data-draw="patch-chips" data-source="patches" aria-label="Game patch"></div></div>
+    <div class="dps-filterline"><span class="dps-lab">Tournament</span><div class="dps-presets dps-tourpick" data-draw="tour-filter" data-source="tournaments" aria-label="Tier 1 tournament"></div></div>
     <div class="dps-filter-row">
       <div class="dps-field"><label class="dps-lab" for="dps-from">From</label><input class="dps-in" id="dps-from" type="date" data-draw="from-in" data-source="scope"></div>
       <div class="dps-field"><label class="dps-lab" for="dps-to">To</label><input class="dps-in" id="dps-to" type="date" data-draw="to-in" data-source="scope"></div>
@@ -3031,6 +3034,13 @@ dash.calc('teamagg', {
       const hit = E.data.find((e) => e.start === from && e.end === to);
       if (!label && hit) label = short(hit.event) + ' only';
     }
+    if (!label) {
+      tier1Tours().forEach((t) => {
+        if (label) return;
+        if (from === t.start && to === t.end) label = short(t.name) + ' only';
+        else if (from === t.start && !to) label = 'Since ' + short(t.name);
+      });
+    }
     if (!label && P.status === 'ok') {
       P.data.slice().sort((a, c) => (a.start < c.start ? 1 : -1)).forEach((p, i) => {
         if (!label && from === p.start && to === (i === 0 ? '' : p.end)) label = 'Patch ' + p.patch;
@@ -3059,6 +3069,61 @@ dash.calc('teamagg', {
       btn.addEventListener('click', () => D.setRange(from, to));
       return btn;
     }));
+  });
+
+  // Tournament filter: pick a recent Tier 1 tournament, then "During" (its dates) or "Since" (its start to now).
+  const tier1Tours = () => {
+    const T = dash.data('tournaments');
+    if (T.status !== 'ok') return [];
+    return T.data.filter((t) => String(t.tier1) === '1' && t.start)
+      .sort((a, c) => (a.start < c.start ? 1 : a.start > c.start ? -1 : (a.name < c.name ? -1 : 1)));
+  };
+  dash.draw('tour-filter', (el) => {
+    const T = dash.data('tournaments'), b = bounds();
+    if (T.status !== 'ok' || !b) { el.replaceChildren(); el.classList.toggle('dash-skeleton', T.status === 'loading'); return; }
+    el.classList.remove('dash-skeleton');
+    const rows = tier1Tours();
+    const prm = dash.params();
+    const from = prm.from || '', to = prm.to || '';
+    // Which tournament and mode the current dates match, if any
+    let cur = null, mode = null;
+    rows.forEach((t) => {
+      if (cur) return;
+      if (from === t.start && to === t.end) { cur = t; mode = 'during'; }
+      else if (from === t.start && !to) { cur = t; mode = 'since'; }
+    });
+    if (!cur && D.tourPick) cur = rows.find((t) => t.league === D.tourPick) || null;
+    const sel = mk('select', 'dps-in');
+    sel.setAttribute('aria-label', 'Tier 1 tournament');
+    const ph = mk('option', null, 'Choose a Tier 1 tournament');
+    ph.value = '';
+    sel.append(ph);
+    rows.forEach((t) => {
+      const live = /progress/i.test(t.status || '');
+      const o = mk('option', null, t.name + ' (' + D.fmtDate(t.start) + (live ? ', in progress' : '') + ')');
+      o.value = t.league;
+      sel.append(o);
+    });
+    sel.value = cur ? cur.league : '';
+    const apply = (t, m) => { if (t) D.setRange(t.start, m === 'since' ? '' : t.end); };
+    const btns = [['during', 'During'], ['since', 'Since']].map(([m, label]) => {
+      const btn = mk('button', 'dps-chip', label);
+      btn.type = 'button';
+      const on = !!cur && mode === m;
+      if (on) btn.classList.add('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.disabled = !cur;
+      if (cur) btn.title = m === 'since' ? D.fmtDate(cur.start) + ' to now' : D.fmtDate(cur.start) + ' to ' + D.fmtDate(cur.end);
+      btn.addEventListener('click', () => { D.tourMode = m; apply(cur, m); });
+      return btn;
+    });
+    sel.addEventListener('change', () => {
+      const t = rows.find((r) => r.league === sel.value);
+      D.tourPick = t ? t.league : null;
+      if (t) apply(t, D.tourMode || 'during');
+      else dash.draw('tour-filter');
+    });
+    el.replaceChildren(sel, ...btns);
   });
 
   dash.draw('movers-sub', (el) => {
