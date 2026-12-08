@@ -74,7 +74,7 @@ img { max-width: 100%; }
 <script>
 /* Stand-in for the dashboard runtime: data files, derived tables (calcs), drawings and the viewer's filters. */
 (function () {
-  const FILES = {"pm-recent": "pm-recent.csv", "players": "players.csv", "herolist": "herolist.csv", "leagues": "leagues.csv", "events": "events.csv", "model": "model.csv", "tournaments": "tournaments.csv", "teams": "teams.csv", "heroart": "heroart.csv", "refreshlog": "refreshlog.csv", "patches": "patches.csv", "scope": "scope.json", "insights": "insights.json"};
+  const FILES = {"pm-recent": "pm-recent.csv", "players": "players.csv", "herolist": "herolist.csv", "leagues": "leagues.csv", "events": "events.csv", "model": "model.csv", "tournaments": "tournaments.csv", "teams": "teams.csv", "heroart": "heroart.csv", "refreshlog": "refreshlog.csv", "patches": "patches.csv", "scope": "scope.json"};
   const DATA = {}, CALCS = {}, DRAWS = {}, CACHE = {};
   let loaded = false;
   let PARAMS = { from: '', to: '', min: 15, opp: 1 };
@@ -112,7 +112,7 @@ img { max-width: 100%; }
   const SIZES = {"pm-recent.csv": 3811306, "pm-older.csv": 14444049};
   // Fetch a text file, reporting progress (0-1) against its known size.
   const getText = async (f, onProgress) => {
-    const r = await fetch('data/' + f + '?v=202612081806');
+    const r = await fetch('data/' + f + '?v=202612081811');
     if (!r.ok) throw new Error(f + ' ' + r.status);
     if (!r.body || !onProgress) return r.text();
     const reader = r.body.getReader(), parts = [];
@@ -621,24 +621,6 @@ th[data-tip] { cursor: help; }
 .dps-flowout b { font: 700 2.6rem/1 var(--dps-display); color: #ff6b6f; }
 .dps-flowout span { font-size: 12px; color: var(--dps-ink-muted); }
 
-/* What wins: league-wide findings from parsed replays */
-.dps-wins-list { display: grid; gap: 18px; }
-.dps-wi-kick { display: inline-block; margin-bottom: 6px; }
-.dps-wi-lede { color: var(--color-fg-muted); }
-.dps-wi-note { font-size: 12.5px; color: var(--color-fg-muted); margin-top: 4px; }
-.dps-wi-group + .dps-wi-group { margin-top: 6px; }
-.dps-wi-glab { font: 600 11px var(--dps-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0 0 4px; }
-.dps-wi-row { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 6.4rem; gap: 10px; align-items: center; padding: 3px 0; }
-.dps-wi-lab { font-size: 12.5px; line-height: 1.25; }
-.dps-wi-track { position: relative; height: 14px; background: color-mix(in srgb, var(--color-fg) 8%, transparent); border-radius: 2px; }
-.dps-wi-track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #a09ea3; }
-.dps-wi-row.hi .dps-wi-track i { background: var(--dps-red); }
-.dps-wi-track .dps-wi-base { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed var(--color-fg); opacity: .55; }
-.dps-wi-val { font: 700 15px var(--dps-mono); text-align: right; white-space: nowrap; }
-.dps-wi-val small { display: block; font: 400 10.5px var(--dps-mono); color: var(--color-fg-muted); }
-.dps-wi-basek { font-size: 11.5px; color: var(--color-fg-muted); display: flex; align-items: center; gap: 6px; }
-.dps-wi-basek::before { content: ""; display: inline-block; width: 0; height: 12px; border-left: 2px dashed var(--color-fg); opacity: .55; }
-@media (max-width: 520px) { .dps-wi-row { grid-template-columns: minmax(0, 1fr) 5.2rem; } .dps-wi-row .dps-wi-track { grid-column: 1 / -1; grid-row: 2; } }
 
 .dps-waagames { display: flex; flex-wrap: wrap; gap: 6px; }
 .dps-waagames span { font: 600 12px var(--dps-mono); padding: 5px 8px; border-radius: 2px; }
@@ -814,7 +796,6 @@ td.dps-testcell { color: var(--color-fg-muted); }
       <button type="button" class="dps-navbtn" data-nav="heroes-home">Heroes</button>
       <button type="button" class="dps-navbtn" data-nav="tournaments">Events</button>
       <button type="button" class="dps-navbtn" data-nav="h2h">Head to head</button>
-      <button type="button" class="dps-navbtn" data-nav="wins">What wins</button>
       <button type="button" class="dps-navbtn" data-nav="about">About</button>
     </div>
     <button type="button" class="dps-filtersum" id="dps-filtersum" aria-controls="dates" aria-expanded="true" title="Change dates, opponents and minimum games">
@@ -1029,22 +1010,6 @@ td.dps-testcell { color: var(--color-fg-muted); }
     </div>
   </div>
 
-
-  <div class="dps-view dps-about" id="wins-view" hidden>
-    <button class="dps-back" data-back type="button">&larr; Back to home</button>
-    <section class="dps-abouthero">
-      <div class="dps-abouthero-text">
-        <span class="dps-lab">What wins</span>
-        <h2>What actually <em>wins</em> pro games?</h2>
-        <p data-draw="wins-intro" data-source="insights">Findings from parsed Valve replays of top-tier pro games. Every bar shows how many games or plays it rests on.</p>
-      </div>
-      <div class="dps-aboutparade" data-draw="about-art" data-source="heroart" aria-hidden="true">
-        <span data-hero="1"></span><span data-hero="69"></span><span data-hero="26"></span><span data-hero="86"></span>
-        <span data-hero="98"></span><span data-hero="104"></span><span data-hero="20"></span><span data-hero="64"></span>
-      </div>
-    </section>
-    <div class="dps-wins-list" data-draw="wins" data-source="insights"><div class="dash-skeleton" style="height:240px"></div></div>
-  </div>
 
   <div class="dps-view dps-about" id="about-view" hidden>
     <button class="dps-back" data-back type="button">&larr; Back to home</button>
@@ -1490,7 +1455,7 @@ window.DPS.teamRow = (t) => {
   return window.DPS._teams.get(String(t)) || null;
 };
 window.DPS.teamName = (t) => { const r = window.DPS.teamRow(t); return r ? r.name : (t ? 'Team ' + t : 'No team'); };
-window.DPS.VIEWS = { home: 'home', player: 'player-view', hero: 'hero-view', team: 'team-view', event: 'event-view', about: 'about-view', h2h: 'h2h-view', wins: 'wins-view' };
+window.DPS.VIEWS = { home: 'home', player: 'player-view', hero: 'hero-view', team: 'team-view', event: 'event-view', about: 'about-view', h2h: 'h2h-view' };
 window.DPS.PLAYER_DRAWS = ['card', 'bars', 'bars-sub', 'line', 'heroes', 'heroart', 'recent', 'trend', 'trend-sub', 'cmp', 'board', 'search-msg', 'top5'];
 window.DPS.redraw = () => window.DPS.PLAYER_DRAWS.forEach((n) => dash.draw(n));
 window.DPS.show = (view, link) => {
@@ -1556,60 +1521,11 @@ window.DPS.route = (hash) => {
   if (hash === '#player-view') { D.show('player'); return true; }
   if (hash === '#home') { D.show('home'); return true; }
   if (hash === '#about') { D.show('about', 'about'); return true; }
-  if (hash === '#wins') { D.show('wins', 'wins'); return true; }
+  if (hash === '#wins') { D.show('home'); return true; }  // What wins was removed; old links land on Home
   return false;
 };
 try { const s = localStorage.getItem('dps-sel'); if (s) window.DPS.sel = s; } catch (e) {}
 window.DPS.setRange = (from, to) => dash.setParams({ from: from || '', to: to || '' });
-</script>
-
-<script>
-/* What wins: league-wide findings (data/insights.json, built by explore/site_insights.py). */
-(function () {
-  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  const fmtN = (n) => Number(n).toLocaleString('en-US');
-  const month = (d) => { const t = new Date(d + 'T00:00:00Z'); return isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); };
-  dash.draw('wins-intro', (node) => {
-    const r = dash.data('insights');
-    if (r.status !== 'ok' || !r.data || !r.data.length) return;
-    const m = r.data[0];
-    node.textContent = 'Findings from ' + fmtN(m.games) + ' parsed Valve replays of top-tier pro games, ' + month(m.first) + ' to ' + month(m.last) +
-      '. Every bar shows its win rate (or success rate) and how many games or plays it rests on, so you can see how much weight it carries.';
-  });
-  dash.draw('wins', (node) => {
-    const r = dash.data('insights');
-    if (r.status !== 'ok' || !r.data) return;
-    node.replaceChildren();
-    r.data.forEach((f, i) => {
-      const card = el('section', 'dps-card dps-aboutrow' + (i % 2 ? ' flip' : ''));
-      card.id = 'wins-' + f.id;
-      const txt = el('div', 'dps-abouttext');
-      txt.append(el('span', 'dps-lab dps-wi-kick', f.kicker), el('h3', 'dps-h2', f.title), el('p', 'dps-wi-lede', f.lede));
-      if (f.note) txt.append(el('p', 'dps-wi-note', f.note));
-      const fig = el('figure', 'dps-aboutfig');
-      fig.setAttribute('aria-label', f.title);
-      (f.groups || []).forEach((g) => {
-        const gw = el('div', 'dps-wi-group');
-        if (g.label) gw.append(el('p', 'dps-wi-glab', g.label));
-        g.bars.forEach((b) => {
-          const row = el('div', 'dps-wi-row' + (b.hi ? ' hi' : ''));
-          const tr = el('div', 'dps-wi-track');
-          const fill = el('i'); fill.style.width = Math.max(0, Math.min(100, b.v)) + '%'; tr.append(fill);
-          if (f.base) { const bl = el('span', 'dps-wi-base'); bl.style.left = f.base.v + '%'; tr.append(bl); }
-          const val = el('div', 'dps-wi-val', b.v.toFixed(0) + '%');
-          val.append(el('small', null, 'n = ' + fmtN(b.n)));
-          row.setAttribute('aria-label', b.label + ': ' + b.v.toFixed(1) + '% (' + fmtN(b.n) + ')');
-          row.append(el('div', 'dps-wi-lab', b.label), tr, val);
-          gw.append(row);
-        });
-        fig.append(gw);
-      });
-      if (f.base) fig.append(el('figcaption', 'dps-wi-basek', f.base.label + ': ' + f.base.v.toFixed(0) + '%'));
-      card.append(txt, fig);
-      node.append(card);
-    });
-  });
-})();
 </script>
 
 <script>
@@ -2079,7 +1995,6 @@ dash.calc('teamagg', {
   const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const goSection = (key) => {
     if (key === 'about') { D.show('about', 'about'); return; }
-    if (key === 'wins') { D.show('wins', 'wins'); return; }
     if (key === 'h2h') { D.openH2H(D.h2h ? D.h2h[0] : null, D.h2h ? D.h2h[1] : null); return; }
     if (key === 'notes') {  // the full methodology sits at the bottom of the About page
       if (D.view !== 'about') D.show('about', 'about');
