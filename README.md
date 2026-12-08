@@ -3,7 +3,7 @@
 Baseball Savant-style stats for Dota 2 pros: xWin, Wins Above Average and percentiles by position,
 built from every OpenDota-tracked pro match since The International 2025.
 
-Live site: https://bigeasyyy.github.io/dota-pro-savant/
+Live site: https://dotasavant.com/
 
 - `index.html` – the whole site (styles, page and scripts).
 - `data/` – the match data and model output, rebuilt every Monday from the OpenDota API.

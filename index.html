@@ -6,20 +6,22 @@
 <title>Dota Pro Savant</title>
 <meta name="description" content="Baseball Savant-style stats for Dota 2 pros: xWin, WAA and percentiles by position, from every pro match since TI 2025.">
 <meta name="theme-color" content="#16191d">
+<link rel="canonical" href="https://dotasavant.com/">
+<script>(function () { var h = location.hostname; if (["bigeasyyy.github.io", "www.dotasavant.com", "dota-pro-savant.themachinemw.workers.dev"].indexOf(h) >= 0) location.replace("https://dotasavant.com/" + location.search + location.hash); })();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dota Pro Savant">
 <meta property="og:title" content="Dota Pro Savant">
 <meta property="og:description" content="xWin, Wins Above Average and percentile bars for every Dota 2 pro, by position. Data through Dec 8, 2026, updated weekly.">
-<meta property="og:url" content="https://bigeasyyy.github.io/dota-pro-savant/">
-<meta property="og:image" content="https://bigeasyyy.github.io/dota-pro-savant/img/og.png">
+<meta property="og:url" content="https://dotasavant.com/">
+<meta property="og:image" content="https://dotasavant.com/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dota Pro Savant">
 <meta name="twitter:description" content="xWin, WAA and percentile bars for every Dota 2 pro, by position.">
-<meta name="twitter:image" content="https://bigeasyyy.github.io/dota-pro-savant/img/og.png">
+<meta name="twitter:image" content="https://dotasavant.com/img/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
@@ -110,7 +112,7 @@ img { max-width: 100%; }
   const SIZES = {"pm-recent.csv": 3811306, "pm-older.csv": 14444049};
   // Fetch a text file, reporting progress (0-1) against its known size.
   const getText = async (f, onProgress) => {
-    const r = await fetch('data/' + f + '?v=202612081721');
+    const r = await fetch('data/' + f + '?v=202612081806');
     if (!r.ok) throw new Error(f + ' ' + r.status);
     if (!r.body || !onProgress) return r.text();
     const reader = r.body.getReader(), parts = [];
