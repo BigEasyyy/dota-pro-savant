@@ -110,7 +110,7 @@ img { max-width: 100%; }
   const SIZES = {"pm-recent.csv": 3811306, "pm-older.csv": 14444049};
   // Fetch a text file, reporting progress (0-1) against its known size.
   const getText = async (f, onProgress) => {
-    const r = await fetch('data/' + f + '?v=202612081717');
+    const r = await fetch('data/' + f + '?v=202612081721');
     if (!r.ok) throw new Error(f + ' ' + r.status);
     if (!r.body || !onProgress) return r.text();
     const reader = r.body.getReader(), parts = [];
@@ -2699,7 +2699,9 @@ dash.calc('teamagg', {
     const head = mk('div', 'dps-evrow dps-evscale');
     const sc = mk('div', 'dps-evaxis');
     [50 - half, 50, 50 + half].forEach((v) => { const s = mk('span', null, v + '%'); s.style.left = pos(v) + '%'; sc.appendChild(s); });
-    head.append(mk('span'), sc, mk('span', 'dps-evnum', 'Expected · record · mid-game'));
+    const hn = mk('span', 'dps-evnum', 'Expected');
+    hn.append(mk('span', null, ' · record · mid-game'));  // the extra columns (and this text) are hidden on phones
+    head.append(mk('span'), sc, hn);
     // Plain-language key above the chart.
     const legend = mk('div', 'dps-evlegend');
     const item = (sw, title, text) => { const d = mk('div', 'dps-evkey'); d.append(sw, mk('div', null)); d.lastChild.append(mk('b', null, title), mk('span', null, text)); return d; };
