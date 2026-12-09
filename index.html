@@ -112,7 +112,7 @@ img { max-width: 100%; }
   const SIZES = {"pm-recent.csv": 3811331, "pm-older.csv": 14444179};
   // Fetch a text file, reporting progress (0-1) against its known size.
   const getText = async (f, onProgress) => {
-    const r = await fetch('data/' + f + '?v=202612092219');
+    const r = await fetch('data/' + f + '?v=202612092223');
     if (!r.ok) throw new Error(f + ' ' + r.status);
     if (!r.body || !onProgress) return r.text();
     const reader = r.body.getReader(), parts = [];
@@ -1763,7 +1763,7 @@ dash.calc('window', {
 dash.calc('movers', {
   inputs: ['pm', 'stats', 'tournaments'],
   title: 'Biggest xWin risers and fallers',
-  description: 'For each listed player at their main position: average xWin since the start of the last finished Tier 1 event in the selected dates (8+ games) minus their average before it (15+ games), against the chosen opponent tiers. With no such event in range, the last 30 days are used instead.',
+  description: 'For each listed player at their main position: average xWin at the last finished Tier 1 event in the selected dates plus any Tier 1 event that started after it (the current one), 8+ games, minus their average before the last finished event began (15+ games), against the chosen opponent tiers. Other games after that start are left out. With no such event in range, the last 30 days are used instead.',
   fn: (pm, stats, tournaments) => {
     const prm = dash.params();
     const from = prm.from || '0000-00-00', opp = Number(prm.opp) || 1;
@@ -1771,8 +1771,14 @@ dash.calc('movers', {
     if (!to) pm.forEach((r) => { if (r.date > to) to = r.date; });
     const ev = tournaments.filter((t) => String(t.tier1) === '1' && t.status === 'Finished' && t.start > from && t.end <= to)
       .sort((a, b) => (a.end < b.end ? 1 : -1))[0];
-    let cut, label;
-    if (ev) { cut = ev.start; label = ev.name; }
+    let cut, label, recentLeagues = null;
+    if (ev) {
+      // Recent = the last finished Tier 1 event plus any Tier 1 event that started after it (the current one)
+      const evs = tournaments.filter((t) => String(t.tier1) === '1' && t.start >= ev.start && t.start <= to)
+        .sort((a, b) => (a.start < b.start ? -1 : 1));
+      cut = ev.start; label = evs.map((t) => t.name).join(' + ');
+      recentLeagues = new Set(evs.map((t) => String(t.league)));
+    }
     else { const d = new Date(to + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - 29); cut = d.toISOString().slice(0, 10); label = ''; }
     const main = new Map(stats.filter((s) => s.main).map((s) => [String(s.id), s]));
     const acc = new Map();
@@ -1780,6 +1786,7 @@ dash.calc('movers', {
       if (r.date < from || r.date > to || (Number(r.opp_tier) || 3) > opp || r.xwin === '' || r.xwin == null) continue;
       const s = main.get(String(r.id));
       if (!s || Number(r.pos) !== s.pos) continue;
+      if (r.date >= cut && recentLeagues && !recentLeagues.has(String(r.league))) continue;
       let a = acc.get(r.id);
       if (!a) acc.set(r.id, (a = { rs: 0, rn: 0, bs: 0, bn: 0 }));
       if (r.date >= cut) { a.rs += +r.xwin; a.rn++; } else { a.bs += +r.xwin; a.bn++; }
@@ -3142,8 +3149,8 @@ dash.calc('teamagg', {
   dash.draw('movers-sub', (el) => {
     const M = dash.data('movers');
     const r = M.status === 'ok' && M.data[0];
-    el.textContent = !r ? 'xWin since the last finished Tier 1 event vs before it, in the selected dates.'
-      : r.since_event ? 'xWin since ' + r.since_event + ' began (' + D.fmtDate(r.since) + ') vs before it. Main position, 8+ games since.'
+    el.textContent = !r ? 'xWin at the last finished Tier 1 event and the current one vs before, in the selected dates.'
+      : r.since_event ? 'xWin at ' + r.since_event + ' vs before ' + D.fmtDate(r.since) + '. Main position, 8+ games at these events.'
       : 'No finished Tier 1 event in these dates, so: last 30 days vs earlier. Main position, 8+ recent games.';
   });
   const moverList = (up) => (el) => {
