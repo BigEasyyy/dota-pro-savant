@@ -97,7 +97,7 @@ hero,name,usual_pos
 97,Magnus,multi
 98,Timbersaw,3
 99,Bristleback,3
-100,Tusk,multi
+100,Tusk,4
 101,Skywrath Mage,4
 102,Abaddon,1
 103,Elder Titan,5
@@ -125,4 +125,5 @@ hero,name,usual_pos
 137,Primal Beast,3
 138,Muerta,multi
 145,Kez,1
+150,Bex,multi
 155,Largo,3

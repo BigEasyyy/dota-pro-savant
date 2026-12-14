@@ -10,7 +10,7 @@ id,name,team,country
 34505203,mc,Shopify Rebellion,BG
 38444312,Fingers,Golden Retrievers,CZ
 40547474,Aui_2000,,
-40805086,mellojul,Team Lynx,AX
+40805086,mellojul,Team Lynx,
 48823667,Bengan,Team Bald,SE
 50580004,Xibbe,PlayTime,SE
 54580962,Insania,Team Liquid,SE
@@ -41,7 +41,6 @@ id,name,team,country
 86850560,wij,x5 Gaming,AR
 87063175,Lelis,Midas Club,
 87278757,Puppey,Team Secret,EE
-88271237,Ceb,OG,LB
 88611330,mini,Galáticos,BR
 89393465,Enrage - турниры dota 2,AnyRage,RU
 90423751,Bignum,GamerLegion,UA
@@ -120,7 +119,7 @@ id,name,team,country
 116776337,eace,The Chapulines,MX
 116837520,Anya,Mentality Monsters,MY
 116865891,Mirele`,Yellow Submarine,AL
-116881520,Yayo,Dandelions,BY
+116881520,Yayo,CasinOK,BY
 117015167,PABLO,Rest Farmers,
 117089283,Panda,Amaru Gaming,PE
 117421467,SoNNeikO,StoRm,UZ
@@ -147,7 +146,7 @@ id,name,team,country
 125445069,v1olent–,Team Lynx,KZ
 125995177,Gardιck 鬼,Hokori,
 126174633,Fatzin,Balrogs  Esports™,BR
-126212866,Saberlight,Virtus.pro,AF
+126212866,Saberlight,Virtus.pro,CZ
 126238768,Gunnar,"NA, we'd win",AX
 126340643,Nameless,The House Esports,
 126397214,Takahashi,cincai team,MY
@@ -194,7 +193,7 @@ id,name,team,country
 140297552,No!ob™,PlayTime,LB
 140411011,jikroy,REKONIX,AF
 140613225,Cty,Team Zero,
-140835095,Batyuk,Team Spirit,AF
+140835095,Batyuk,Team Spirit,
 143693439,Dy,Gaozu,CN
 143786911,Adrian <,Lava Esports,
 144048558,iBmaN,Dynasty,VN
@@ -224,7 +223,7 @@ id,name,team,country
 152962063,m1CKe,Team Liquid,SE
 153482338,BloodMoon,Agressiv Style,
 153662397,dgz,5 silly mice,PH
-153727297,dbta2,DIREBORN,ID
+153727297,dbta2,DIREBORN,
 153836240,0000,TeamDk,
 154509738,RR.COBRA,Red Raiders,
 154715080,Abed,PlayTime,PH
@@ -270,7 +269,7 @@ id,name,team,country
 168126336,Cloud,AVULUS,RU
 169359999,kendallx,Hokori,
 170896543,YSR-04E,Team Resilience,CN
-171097887,Nande,Dandelions,GE
+171097887,Nande,CasinOK,AF
 171262902,医者watson`,Team Yandex,KZ
 172099728,Kiritych~,DO KONCA,RU
 173378701,Bob,Execration,MP
@@ -298,6 +297,7 @@ id,name,team,country
 183057960,Benjimon ^^,Hokori,PE
 183126002,CoYoTão,Team Cobra,BR
 183719386,AMMAR_THE_F,Team Yandex,AX
+184455528,aloegarten312,,DZ
 184620877,kasane,MODUS,
 184950344,Kuku^,Talon,PH
 185001854,SYogye,TeamDk,
@@ -318,7 +318,7 @@ id,name,team,country
 192120253,emp,The Bug,US
 193564777,tv/otakerdota,Looking f team,RU
 193815691,Q,Xipto,TH
-193884241,ponlo,Ilbirs Esports,SG
+193884241,ponlo,CasinOK,AX
 194057091,MightyZeus,MightyGods,EC
 194979527,shigetsu,Yellow Submarine,UA
 195072449,sheep,Cloud Rising,CN
@@ -521,11 +521,11 @@ id,name,team,country
 383361785,miyaoo,VP.Prodigy,
 383788462,мистер мораль,enjoy,AF
 383867949,SLATEM$,PlayTime,PE
-384854668,onLiTaL,PuckChamp,UA
+384854668,onLiTaL,PuckChamp,DZ
 385825293,Austin,Hokori,PE
 387836517,Zasa,GIOR DOTA,
 389022189,Palos,Aurora Gaming,PH
-389033587,Straight Edge,DIREBORN,ID
+389033587,Straight Edge,DIREBORN,
 389735377,Unknown_,Ex-TBG,RU
 390015464,egxrdemxn,Mentality Monsters,AF
 391423488,TK,Team Resilience,
@@ -627,7 +627,7 @@ id,name,team,country
 1020803176,GRUER,ites,RU
 1026694469,TaiLung,LGD Gaming,PE
 1027553502,Eones,Last Echo,US
-1028012361,H2Owned,Siege Creep,AX
+1028012361,H2Owned,Siege Creep,
 1031547092,Elmisho,PlayTime,
 1039806830,yltra,DF JUNIOR,UA
 1040698036,wae,KINGS,

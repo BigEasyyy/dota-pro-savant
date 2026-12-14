@@ -125,4 +125,5 @@ hero,name,idx,cols,rows,big,pixel
 137,Primal Beast,123,16,8,img/hero-sprite.jpg,img/hero-pixel.png
 138,Muerta,124,16,8,img/hero-sprite.jpg,img/hero-pixel.png
 145,Kez,125,16,8,img/hero-sprite.jpg,img/hero-pixel.png
-155,Largo,126,16,8,img/hero-sprite.jpg,img/hero-pixel.png
+150,Bex,126,16,8,img/hero-sprite.jpg,img/hero-pixel.png
+155,Largo,127,16,8,img/hero-sprite.jpg,img/hero-pixel.png
