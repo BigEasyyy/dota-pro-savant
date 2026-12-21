@@ -60,13 +60,13 @@ id,name,team,country
 95145869,Jenkins,Fart Studios,CA
 96183976,naive-,HULIGANI,KZ
 96536282,MightyCrono,MightyGods,BA
-96803083,Stormstormer,Entity,
 97590558,Ace ♠,Team Liquid,
 97658618,Timado,Virtus.pro,AX
 97683917,QQE,MightyGods,EC
 97822451,Juju,Mentality Monsters,ID
 98106156,Rupra,Golden Retrievers,CZ
 98172857,MiLAN,LEVEL UP,BA
+98482878,Clackson,Meant 2 Be,RU
 98885811,lowskill,B8,HU
 99036634,King Potato,4 Anchors + Ilmeria,US
 99622043,shy,BIZ GAMING,VE
@@ -121,7 +121,7 @@ id,name,team,country
 116865891,Mirele`,Yellow Submarine,AL
 116881520,Yayo,CasinOK,BY
 117015167,PABLO,Rest Farmers,
-117089283,Panda,Amaru Gaming,PE
+117089283,Panda,Amaru Gaming,KM
 117421467,SoNNeikO,StoRm,UZ
 117514269,laise,Inner Circle x Insanity,
 118127154,Linga,TianXia,CN
@@ -199,7 +199,7 @@ id,name,team,country
 144048558,iBmaN,Dynasty,VN
 145065875,sayuw,HULIGANI,AL
 145331311,Rupido,Yangon Galacticos,PH
-145372258,Hermit,La Manada,AR
+145372258,Hermit,Argentina,AR
 145957968,niu,Team Resilience,
 146076829,mangorose,cincai team,MY
 146383297,ancleve,1pool2(3)mms,
@@ -297,7 +297,6 @@ id,name,team,country
 183057960,Benjimon ^^,Hokori,PE
 183126002,CoYoTão,Team Cobra,BR
 183719386,AMMAR_THE_F,Team Yandex,AX
-184455528,aloegarten312,,DZ
 184620877,kasane,MODUS,
 184950344,Kuku^,Talon,PH
 185001854,SYogye,TeamDk,
@@ -318,7 +317,7 @@ id,name,team,country
 192120253,emp,The Bug,US
 193564777,tv/otakerdota,Looking f team,RU
 193815691,Q,Xipto,TH
-193884241,ponlo,CasinOK,AX
+193884241,ponlo,V,SG
 194057091,MightyZeus,MightyGods,EC
 194979527,shigetsu,Yellow Submarine,UA
 195072449,sheep,Cloud Rising,CN
@@ -401,6 +400,7 @@ id,name,team,country
 256444993,cutie,VP.Prodigy,RU
 258871624,Sh-lyapik,KICKYUTA (Prime),AS
 259817249,Ilkon,Korkino Lions,TF
+260144105,seabain,normalOne,CV
 262476000,Stojkov,Inner Circle x Insanity,MK
 265416168,Dang3r,Team Nemesis Academy,MY
 266438396,67,Zetta Games,PE
@@ -419,7 +419,6 @@ id,name,team,country
 285319482,Tsukimoto,Team Tough,
 285770518,KNP,Six Cats,TH
 286985748,Cije,LFT,ID
-287279252,SHARARI,Phenomenon,
 288144026,fantasma,LOS FANTASMAS,PE
 288775038,Senku,IGNITE,
 290354460,dixon,DIREBORN,ID
@@ -431,6 +430,7 @@ id,name,team,country
 295590968,salamandra,Dominion,
 295697470,Immersion,_PowerRangers,RU
 297118630,ShadOw.o,The House Esports,PE
+297380131,everlastingHaru,Team Lynx,AF
 298027834,Dezkok,Last Chance,CR
 300147261,zabijak.cz,Golden Retrievers,
 301750126,Mikoto,Aurora Gaming,
@@ -538,7 +538,7 @@ id,name,team,country
 396792504,N1ne,IGNITE,MX
 397250058,Smoker,Qhali,
 398747760,SHEOL,GIOR DOTA,PE
-399804216,Serenada,VP.Prodigy,RU
+399804216,Serenada,ggsel,AF
 399862798,Shanks,Execration,PH
 399920568,PiPi,Amaru Gaming,PE
 400178410,sanity is gone,NA Last Hope,US
@@ -644,6 +644,7 @@ id,name,team,country
 1053701107,tvisted,Throw  Team,RU
 1054936816,Egx,VP.Prodigy,BY
 1057981960,Cold,Gatitos Persas,PE
+1062882100,yet1,cyberdingzhen,
 1068894615,SkOrlUpkA,ites,RU
 1071332616,bgod,The Cut,
 1072025211,Fayde,Linkens Sphere Esports,RU
@@ -678,7 +679,7 @@ id,name,team,country
 1201927095,aq,UD VESSUWAN,
 1202267677,aik,Pipsqueak + 4,AF
 1214026545,Maliros,Team Summer,
-1216850854,sentryえ,HyperDog,AF
+1216850854,sentryえ,HyperDog,RU
 1218097624,qute,PuckChamp,UA
 1219607443,Heller6k,Lunatic`s,PE
 1220993352,byun,Hive,
